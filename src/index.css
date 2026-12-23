@@ -1184,12 +1184,6 @@ textarea:focus-visible {
   border-color: var(--success-border);
 }
 
-.badge-category {
-  background: var(--bg-surface-hover);
-  color: var(--text-secondary);
-  border-color: var(--border-color);
-}
-
 .badge-deadline {
   background: var(--bg-surface-subtle);
   color: var(--text-secondary);
@@ -1267,7 +1261,7 @@ textarea:focus-visible {
    ============================================================ */
 .filter-bar {
   display: grid;
-  grid-template-columns: minmax(200px, 1.4fr) repeat(4, minmax(120px, 1fr));
+  grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(130px, 1fr));
   gap: 10px;
   align-items: center;
 }
@@ -1532,120 +1526,6 @@ textarea:focus-visible {
 }
 
 /* ============================================================
-   Categories Page
-   ============================================================ */
-.categories-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 16px;
-}
-
-.category-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transition: transform var(--transition), border-color var(--transition);
-}
-
-.category-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-}
-
-.category-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.category-name-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.category-swatch-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  color: #FFFFFF;
-}
-
-.category-name {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-heading);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.category-counts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.category-stat {
-  background: var(--bg-surface-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 8px 10px;
-  text-align: center;
-}
-
-.category-stat strong {
-  display: block;
-  font-size: 1.05rem;
-  color: var(--text-heading);
-}
-
-.category-stat span {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.color-swatches {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.color-swatch-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  padding: 0;
-  transition: transform 120ms ease;
-}
-
-.color-swatch-btn:hover {
-  transform: scale(1.1);
-}
-
-.color-swatch-btn.selected {
-  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--text-heading);
-}
-
-.category-form-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  align-items: flex-end;
-}
-
-/* ============================================================
    Settings Page
    ============================================================ */
 .settings-grid {
@@ -1784,6 +1664,12 @@ textarea:focus-visible {
 .form-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -2038,7 +1924,7 @@ dialog.app-dialog[open] {
   }
 
   .filter-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .filter-bar .search-input-wrap {
@@ -2107,6 +1993,7 @@ dialog.app-dialog[open] {
   }
 
   .form-row-2,
+  .form-row-3,
   .filter-bar,
   .theme-options {
     grid-template-columns: 1fr;

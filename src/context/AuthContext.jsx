@@ -5,7 +5,6 @@ const AuthContext = createContext(null);
 
 const DEFAULT_PREFERENCES = {
   defaultPriority: 'medium',
-  defaultCategoryId: '',
   timeFormat: '12h',
   weekStartsOn: 'sunday',
   confirmDelete: true,
@@ -22,7 +21,6 @@ function mapProfile(row, user) {
     fullName: (row?.full_name || '').trim() || fallbackName,
     preferences: {
       defaultPriority: row?.default_priority || DEFAULT_PREFERENCES.defaultPriority,
-      defaultCategoryId: row?.default_category_id || '',
       timeFormat: row?.time_format || DEFAULT_PREFERENCES.timeFormat,
       weekStartsOn: row?.week_starts_on || DEFAULT_PREFERENCES.weekStartsOn,
       confirmDelete:
@@ -243,8 +241,6 @@ export function AuthProvider({ children }) {
     };
 
     if ('defaultPriority' in nextPrefs) payload.default_priority = nextPrefs.defaultPriority;
-    if ('defaultCategoryId' in nextPrefs)
-      payload.default_category_id = nextPrefs.defaultCategoryId || null;
     if ('timeFormat' in nextPrefs) payload.time_format = nextPrefs.timeFormat;
     if ('weekStartsOn' in nextPrefs) payload.week_starts_on = nextPrefs.weekStartsOn;
     if ('confirmDelete' in nextPrefs) payload.confirm_delete = nextPrefs.confirmDelete;

@@ -14,7 +14,6 @@ import {
 
 export function TaskCard({
   task,
-  category,
   timeFormat = '12h',
   showCompletionDate = false,
   onToggleStatus,
@@ -93,17 +92,6 @@ export function TaskCard({
           <span className={`badge badge-${task.priority}`}>
             {priorityLabel} Priority
           </span>
-
-          {category && (
-            <span className="badge badge-category">
-              <span
-                className="dot"
-                style={{ backgroundColor: category.color }}
-                aria-hidden="true"
-              />
-              {category.name}
-            </span>
-          )}
 
           <span className={`badge badge-deadline ${deadlineInfo.variant}`}>
             <CalendarIcon size={12} />

@@ -2,7 +2,6 @@
 
 export const STORAGE_KEYS = {
   TASKS: 'dueday_tasks_v1',
-  CATEGORIES: 'dueday_categories_v1',
   SETTINGS: 'dueday_settings_v1',
   THEME: 'dueday_color_scheme',
 };

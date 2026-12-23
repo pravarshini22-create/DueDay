@@ -6,7 +6,6 @@ const PAGE_META = {
   upcoming: { title: 'Upcoming Tasks', subtitle: 'Stay ahead of approaching deadlines' },
   completed: { title: 'Completed Tasks', subtitle: 'Review finished work and reopen anytime' },
   calendar: { title: 'Calendar', subtitle: 'Visual schedule of all your task deadlines' },
-  categories: { title: 'Categories', subtitle: 'Organize tasks into meaningful groups' },
   settings: {
     title: 'Profile & Settings',
     subtitle: 'Manage your account, appearance, and preferences',

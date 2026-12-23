@@ -10,7 +10,6 @@ import { EmptyState } from '../components/EmptyState';
 
 export function UpcomingTasksPage({
   tasks,
-  categoriesMap,
   settings,
   onOpenNewTask,
   onToggleStatus,
@@ -134,7 +133,6 @@ export function UpcomingTasksPage({
                   <TaskCard
                     key={task.id}
                     task={task}
-                    category={categoriesMap[task.categoryId]}
                     timeFormat={settings.timeFormat}
                     onToggleStatus={onToggleStatus}
                     onEdit={onEditTask}
@@ -165,7 +163,6 @@ export function UpcomingTasksPage({
                     <TaskCard
                       key={task.id}
                       task={task}
-                      category={categoriesMap[task.categoryId]}
                       timeFormat={settings.timeFormat}
                       onToggleStatus={onToggleStatus}
                       onEdit={onEditTask}

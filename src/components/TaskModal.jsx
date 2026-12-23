@@ -6,25 +6,17 @@ function TaskModalForm({
   mode,
   initialTask,
   prefillDate,
-  categories,
   defaultPriority,
-  defaultCategoryId,
   onSave,
   onClose,
 }) {
   const titleInputRef = useRef(null);
 
   const isEdit = mode === 'edit' && Boolean(initialTask);
-  const validDefaultCat = categories.some((c) => c.id === defaultCategoryId)
-    ? defaultCategoryId
-    : categories[0]?.id || '';
 
   const [title, setTitle] = useState(isEdit ? initialTask.title || '' : '');
   const [description, setDescription] = useState(
     isEdit ? initialTask.description || '' : ''
-  );
-  const [categoryId, setCategoryId] = useState(
-    isEdit ? initialTask.categoryId || '' : validDefaultCat
   );
   const [deadlineDate, setDeadlineDate] = useState(
     isEdit ? initialTask.deadlineDate || '' : prefillDate || toDateKey(new Date())
@@ -58,7 +50,6 @@ function TaskModalForm({
       id: isEdit ? initialTask.id : undefined,
       title: trimmedTitle,
       description: description.trim(),
-      categoryId,
       deadlineDate,
       deadlineTime,
       priority,
@@ -111,26 +102,7 @@ function TaskModalForm({
             />
           </div>
 
-          <div className="form-row-2">
-            <div className="field">
-              <label htmlFor="task-category-select" className="field-label">
-                Category
-              </label>
-              <select
-                id="task-category-select"
-                className="select"
-                value={categoryId}
-                onChange={(e) => setCategoryId(e.target.value)}
-              >
-                <option value="">Uncategorized</option>
-                {categories.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
+          <div className="form-row-3">
             <div className="field">
               <label htmlFor="task-priority-select" className="field-label">
                 Priority
@@ -146,9 +118,7 @@ function TaskModalForm({
                 <option value="high">High</option>
               </select>
             </div>
-          </div>
 
-          <div className="form-row-2">
             <div className="field">
               <label htmlFor="task-date-input" className="field-label">
                 Deadline Date
@@ -212,9 +182,7 @@ export function TaskModal({
   mode,
   initialTask,
   prefillDate,
-  categories,
   defaultPriority = 'medium',
-  defaultCategoryId = '',
   onSave,
   onClose,
 }) {
@@ -301,9 +269,7 @@ export function TaskModal({
           mode={mode}
           initialTask={initialTask}
           prefillDate={prefillDate}
-          categories={categories}
           defaultPriority={defaultPriority}
-          defaultCategoryId={defaultCategoryId}
           onSave={onSave}
           onClose={handleClose}
         />

@@ -5,7 +5,6 @@ import { EmptyState } from '../components/EmptyState';
 
 export function CompletedTasksPage({
   tasks,
-  categoriesMap,
   settings,
   onToggleStatus,
   onEditTask,
@@ -20,11 +19,9 @@ export function CompletedTasksPage({
       .filter((t) => t.status === 'completed')
       .filter((t) => {
         if (!q) return true;
-        const catName = categoriesMap[t.categoryId]?.name?.toLowerCase() || '';
         return (
           t.title.toLowerCase().includes(q) ||
-          (t.description && t.description.toLowerCase().includes(q)) ||
-          catName.includes(q)
+          (t.description && t.description.toLowerCase().includes(q))
         );
       })
       .sort((a, b) => {
@@ -32,7 +29,7 @@ export function CompletedTasksPage({
         const tb = b.completedAt ? new Date(b.completedAt).getTime() : 0;
         return tb - ta;
       });
-  }, [tasks, categoriesMap, search]);
+  }, [tasks, search]);
 
   const totalCompleted = tasks.filter((t) => t.status === 'completed').length;
 
@@ -86,7 +83,6 @@ export function CompletedTasksPage({
               <TaskCard
                 key={task.id}
                 task={task}
-                category={categoriesMap[task.categoryId]}
                 timeFormat={settings.timeFormat}
                 showCompletionDate
                 onToggleStatus={onToggleStatus}

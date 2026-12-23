@@ -6,9 +6,9 @@ A polished personal task and deadline management web application built with **Re
 
 - **Real Authentication (Supabase Auth):** Sign Up, Login, Forgot Password, Password Reset, Logout, and protected dashboard routes.
 - **User Profile:** Personalized greeting (`Good morning, [User's Name]!`), editable display name, registered email display, and synced preferences.
-- **Strict User Data Isolation (RLS):** Every task and category belongs to the authenticated user's `user_id` and is protected by PostgreSQL Row Level Security policies.
+- **Strict User Data Isolation (RLS):** Every task belongs to the authenticated user's `user_id` and is protected by PostgreSQL Row Level Security policies.
 - **Empty Start:** New accounts begin with a clean, empty task list and helpful empty-state prompts (no fake/demo tasks).
-- **Complete Task Workspace:** Home Dashboard, All Tasks (search, filter, sort), Upcoming Tasks (Overdue, Today, Tomorrow, This Week, Later), Completed Tasks (with reopen), Monthly Calendar, Color-Coded Categories, and Profile & Settings (Light / Dark / System mode).
+- **Complete Task Workspace:** Home Dashboard, All Tasks (search, status & priority filters, deadline sorting), Upcoming Tasks (Overdue, Today, Tomorrow, This Week, Later), Completed Tasks (with reopen), Monthly Calendar, and Profile & Settings (Light / Dark / System mode).
 
 ## Supabase Setup Instructions
 
@@ -21,7 +21,6 @@ A polished personal task and deadline management web application built with **Re
 2. Copy the entire contents of [`supabase/schema.sql`](./supabase/schema.sql) and run it.
 3. This creates:
    - `public.profiles` (user name, email, and synced preferences)
-   - `public.categories` (per-user color-coded categories)
    - `public.tasks` (per-user tasks linked to `auth.users`)
    - Row Level Security (`auth.uid() = user_id`) so users can strictly access only their own records.
 
@@ -32,8 +31,8 @@ A polished personal task and deadline management web application built with **Re
    ```
 2. In your Supabase Dashboard, go to **Project Settings → API** and fill in:
    ```env
-   VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-   VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+   TODO_SUPABASE_URL=https://your-project-ref.supabase.co
+   TODO_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
    ```
    > **Security Note:** Only use the **publishable** key (or legacy `anon` public key) in the browser. Never put the `service_role`/secret key in client code, and never commit `.env` to Git (it is already ignored in `.gitignore`).
 

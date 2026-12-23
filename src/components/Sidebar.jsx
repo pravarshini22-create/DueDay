@@ -5,7 +5,6 @@ import {
   ChevronRightIcon,
   ClockIcon,
   CloseIcon,
-  FolderIcon,
   HomeIcon,
   ListChecksIcon,
   LogoIcon,
@@ -48,7 +47,6 @@ export function Sidebar({
   ];
 
   const workspaceItems = [
-    { id: 'categories', label: 'Categories', icon: FolderIcon, badge: stats.categories },
     { id: 'settings', label: 'Profile & Settings', icon: SettingsIcon },
   ];
 

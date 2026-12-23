@@ -32,7 +32,7 @@ export function AuthLayout({ title, subtitle, children, footer }) {
             </li>
             <li>
               <CheckCircleIcon size={18} />
-              <span>Dashboard, calendar, categories, and smart filters</span>
+              <span>Dashboard, calendar, priorities, and smart filters</span>
             </li>
           </ul>
         </div>

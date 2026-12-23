@@ -35,8 +35,8 @@ export function SupabaseConfigBanner() {
           <li>
             <strong>Run the database schema</strong> located at{' '}
             <code>supabase/schema.sql</code> in your project&apos;s{' '}
-            <strong>SQL Editor</strong>. This creates <code>profiles</code>,{' '}
-            <code>categories</code>, and <code>tasks</code> with strict Row Level Security (RLS).
+            <strong>SQL Editor</strong>. This creates <code>profiles</code> and{' '}
+            <code>tasks</code> with strict Row Level Security (RLS).
           </li>
           <li>
             <strong>Configure environment variables</strong>: copy{' '}
@@ -44,8 +44,8 @@ export function SupabaseConfigBanner() {
             Project URL and <strong>anon public</strong> key (never use the{' '}
             <code>service_role</code> key).
             <pre className="setup-code">
-{`VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key`}
+              {`TODO_SUPABASE_URL=https://your-project-ref.supabase.co
+TODO_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key`}
             </pre>
           </li>
           <li>

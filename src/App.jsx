@@ -2,13 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from './context/AuthContext';
 import {
   clearAllUserTasks,
-  createCategory,
   createTask,
-  deleteCategory,
   deleteTask,
-  fetchUserCategories,
   fetchUserTasks,
-  updateCategory,
   updateTask,
 } from './services/taskService';
 import { isTaskOverdue } from './utils/dateUtils';
@@ -32,7 +28,6 @@ import { AllTasksPage } from './pages/AllTasksPage';
 import { UpcomingTasksPage } from './pages/UpcomingTasksPage';
 import { CompletedTasksPage } from './pages/CompletedTasksPage';
 import { CalendarPage } from './pages/CalendarPage';
-import { CategoriesPage } from './pages/CategoriesPage';
 import { SettingsPage } from './pages/SettingsPage';
 
 function readInitialTheme() {
@@ -47,7 +42,6 @@ function readInitialTheme() {
 
 const DEFAULT_PREFERENCES = {
   defaultPriority: 'medium',
-  defaultCategoryId: '',
   timeFormat: '12h',
   weekStartsOn: 'sunday',
   confirmDelete: true,
@@ -70,7 +64,6 @@ export default function App() {
 
   // Authenticated user's database state (starts empty — never hardcoded demo tasks!)
   const [tasks, setTasks] = useState([]);
-  const [categories, setCategories] = useState([]);
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState('');
 
@@ -84,7 +77,6 @@ export default function App() {
     search: '',
     status: 'all',
     priority: 'all',
-    categoryId: 'all',
     sortBy: 'deadline-asc',
   });
 
@@ -181,17 +173,13 @@ export default function App() {
     [dismissToast]
   );
 
-  // Load ONLY the authenticated user's tasks & categories from Supabase
+  // Load ONLY the authenticated user's tasks from Supabase
   const loadWorkspaceData = useCallback(async (userId) => {
     setDataLoading(true);
     setDataError('');
     try {
-      const [userTasks, userCategories] = await Promise.all([
-        fetchUserTasks(userId),
-        fetchUserCategories(userId),
-      ]);
+      const userTasks = await fetchUserTasks(userId);
       setTasks(userTasks);
-      setCategories(userCategories);
     } catch (err) {
       setDataError(
         err?.message ||
@@ -210,13 +198,9 @@ export default function App() {
       setDataLoading(true);
       setDataError('');
       try {
-        const [userTasks, userCategories] = await Promise.all([
-          fetchUserTasks(user.id),
-          fetchUserCategories(user.id),
-        ]);
+        const userTasks = await fetchUserTasks(user.id);
         if (!cancelled) {
           setTasks(userTasks);
-          setCategories(userCategories);
         }
       } catch (err) {
         if (!cancelled) {
@@ -257,15 +241,6 @@ export default function App() {
     setThemePreference(target === systemTheme ? 'system' : target);
   };
 
-  // Lookup map for categories
-  const categoriesMap = useMemo(() => {
-    const map = {};
-    for (const cat of categories) {
-      map[cat.id] = cat;
-    }
-    return map;
-  }, [categories]);
-
   // Automatic dashboard statistics
   const stats = useMemo(() => {
     const total = tasks.length;
@@ -281,9 +256,8 @@ export default function App() {
       overdue,
       upcoming: pending,
       completionRate,
-      categories: categories.length,
     };
-  }, [tasks, categories]);
+  }, [tasks]);
 
   // Navigation handler
   const handleNavigate = (pageId, nextFilters) => {
@@ -342,7 +316,6 @@ export default function App() {
         const updated = await updateTask(user.id, taskData.id, {
           title: taskData.title,
           description: taskData.description,
-          categoryId: taskData.categoryId,
           deadlineDate: taskData.deadlineDate,
           deadlineTime: taskData.deadlineTime,
           priority: taskData.priority,
@@ -435,75 +408,12 @@ export default function App() {
     });
   };
 
-  // Supabase-backed Category CRUD
-  const handleAddCategory = async ({ name, color }) => {
-    if (!user?.id) return;
-    try {
-      const created = await createCategory(user.id, { name, color });
-      setCategories((prev) => [...prev, created]);
-      showToast(`Category "${created.name}" created.`);
-    } catch (err) {
-      showToast(err?.message || 'Failed to create category.', 'error');
-    }
-  };
-
-  const handleUpdateCategory = async (id, { name, color }) => {
-    if (!user?.id) return;
-    try {
-      const updated = await updateCategory(user.id, id, { name, color });
-      setCategories((prev) =>
-        prev.map((cat) => (cat.id === id ? updated : cat))
-      );
-      showToast(`Category "${updated.name}" updated.`);
-    } catch (err) {
-      showToast(err?.message || 'Failed to update category.', 'error');
-    }
-  };
-
-  const handleDeleteCategory = (cat) => {
-    const affectedCount = tasks.filter((t) => t.categoryId === cat.id).length;
-    setConfirmState({
-      isOpen: true,
-      title: `Delete "${cat.name}"?`,
-      message:
-        affectedCount > 0
-          ? `This category has ${affectedCount} ${affectedCount === 1 ? 'task' : 'tasks'}. Those tasks will become Uncategorized.`
-          : 'This category has no assigned tasks and will be permanently removed.',
-      confirmLabel: 'Delete Category',
-      onConfirm: async () => {
-        setConfirmState((prev) => ({ ...prev, isOpen: false, onConfirm: null }));
-        if (!user?.id) return;
-        try {
-          await deleteCategory(user.id, cat.id);
-          setCategories((prev) => prev.filter((c) => c.id !== cat.id));
-          setTasks((prev) =>
-            prev.map((t) =>
-              t.categoryId === cat.id ? { ...t, categoryId: '' } : t
-            )
-          );
-          showToast(`Category "${cat.name}" deleted.`);
-        } catch (err) {
-          showToast(err?.message || 'Failed to delete category.', 'error');
-        }
-      },
-    });
-  };
-
-  const handleViewCategoryTasks = (categoryId) => {
-    handleNavigate('tasks', {
-      search: '',
-      status: 'all',
-      priority: 'all',
-      categoryId,
-    });
-  };
-
   const handleRequestClearData = () => {
     setConfirmState({
       isOpen: true,
       title: 'Clear all task data?',
       message:
-        'This will permanently delete every task in your account from Supabase. Your categories and profile will be kept.',
+        'This will permanently delete every task in your account from Supabase. Your profile and preferences will be kept.',
       confirmLabel: 'Clear All Tasks',
       onConfirm: async () => {
         setConfirmState((prev) => ({ ...prev, isOpen: false, onConfirm: null }));
@@ -536,7 +446,6 @@ export default function App() {
     try {
       await signOut();
       setTasks([]);
-      setCategories([]);
       setDataError('');
       setActivePage('dashboard');
       setAuthView('login');
@@ -677,7 +586,6 @@ export default function App() {
               {activePage === 'dashboard' && (
                 <DashboardPage
                   tasks={tasks}
-                  categoriesMap={categoriesMap}
                   stats={stats}
                   settings={settings}
                   userName={userDisplayName}
@@ -692,8 +600,6 @@ export default function App() {
               {activePage === 'tasks' && (
                 <AllTasksPage
                   tasks={tasks}
-                  categories={categories}
-                  categoriesMap={categoriesMap}
                   filters={filters}
                   onFiltersChange={setFilters}
                   settings={settings}
@@ -707,7 +613,6 @@ export default function App() {
               {activePage === 'upcoming' && (
                 <UpcomingTasksPage
                   tasks={tasks}
-                  categoriesMap={categoriesMap}
                   settings={settings}
                   onOpenNewTask={openNewTaskModal}
                   onToggleStatus={handleToggleTaskStatus}
@@ -719,7 +624,6 @@ export default function App() {
               {activePage === 'completed' && (
                 <CompletedTasksPage
                   tasks={tasks}
-                  categoriesMap={categoriesMap}
                   settings={settings}
                   onToggleStatus={handleToggleTaskStatus}
                   onEditTask={openEditTaskModal}
@@ -731,23 +635,11 @@ export default function App() {
               {activePage === 'calendar' && (
                 <CalendarPage
                   tasks={tasks}
-                  categoriesMap={categoriesMap}
                   settings={settings}
                   onOpenNewTask={openNewTaskModal}
                   onToggleStatus={handleToggleTaskStatus}
                   onEditTask={openEditTaskModal}
                   onDeleteTask={handleDeleteTask}
-                />
-              )}
-
-              {activePage === 'categories' && (
-                <CategoriesPage
-                  categories={categories}
-                  tasks={tasks}
-                  onAddCategory={handleAddCategory}
-                  onUpdateCategory={handleUpdateCategory}
-                  onDeleteCategory={handleDeleteCategory}
-                  onViewCategoryTasks={handleViewCategoryTasks}
                 />
               )}
 
@@ -764,7 +656,6 @@ export default function App() {
                   systemPrefersDark={systemPrefersDark}
                   settings={settings}
                   onSettingsChange={handlePreferencesChange}
-                  categories={categories}
                   taskCount={tasks.length}
                   onRequestClearData={handleRequestClearData}
                 />
@@ -780,9 +671,7 @@ export default function App() {
         mode={taskModal.mode}
         initialTask={taskModal.initialTask}
         prefillDate={taskModal.prefillDate}
-        categories={categories}
         defaultPriority={settings.defaultPriority}
-        defaultCategoryId={settings.defaultCategoryId}
         onSave={handleSaveTask}
         onClose={closeTaskModal}
       />

@@ -11,8 +11,6 @@ import { EmptyState } from '../components/EmptyState';
 
 export function AllTasksPage({
   tasks,
-  categories,
-  categoriesMap,
   filters,
   onFiltersChange,
   settings,
@@ -21,18 +19,16 @@ export function AllTasksPage({
   onEditTask,
   onDeleteTask,
 }) {
-  const { search, status, priority, categoryId, sortBy } = filters;
+  const { search, status, priority, sortBy } = filters;
 
   const filteredTasks = useMemo(() => {
     const q = search.trim().toLowerCase();
 
     const list = tasks.filter((task) => {
       if (q) {
-        const catName = categoriesMap[task.categoryId]?.name?.toLowerCase() || '';
         const matches =
           task.title.toLowerCase().includes(q) ||
-          (task.description && task.description.toLowerCase().includes(q)) ||
-          catName.includes(q);
+          (task.description && task.description.toLowerCase().includes(q));
         if (!matches) return false;
       }
 
@@ -41,13 +37,6 @@ export function AllTasksPage({
       if (status === 'overdue' && !isTaskOverdue(task)) return false;
 
       if (priority !== 'all' && task.priority !== priority) return false;
-      if (categoryId !== 'all') {
-        if (categoryId === 'uncategorized') {
-          if (task.categoryId) return false;
-        } else if (task.categoryId !== categoryId) {
-          return false;
-        }
-      }
 
       return true;
     });
@@ -64,13 +53,12 @@ export function AllTasksPage({
       }
       return 0;
     });
-  }, [tasks, categoriesMap, search, status, priority, categoryId, sortBy]);
+  }, [tasks, search, status, priority, sortBy]);
 
   const hasActiveFilters =
     search.trim() !== '' ||
     status !== 'all' ||
-    priority !== 'all' ||
-    categoryId !== 'all';
+    priority !== 'all';
 
   const resetFilters = () => {
     onFiltersChange({
@@ -78,7 +66,6 @@ export function AllTasksPage({
       search: '',
       status: 'all',
       priority: 'all',
-      categoryId: 'all',
     });
   };
 
@@ -109,7 +96,7 @@ export function AllTasksPage({
               className="input"
               value={search}
               onChange={(e) => onFiltersChange({ ...filters, search: e.target.value })}
-              placeholder="Search by title, notes, or category..."
+              placeholder="Search by title or notes..."
               aria-label="Search tasks"
             />
           </div>
@@ -136,21 +123,6 @@ export function AllTasksPage({
             <option value="high">High Priority</option>
             <option value="medium">Medium Priority</option>
             <option value="low">Low Priority</option>
-          </select>
-
-          <select
-            className="select"
-            value={categoryId}
-            onChange={(e) => onFiltersChange({ ...filters, categoryId: e.target.value })}
-            aria-label="Filter by category"
-          >
-            <option value="all">All Categories</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))}
-            <option value="uncategorized">Uncategorized</option>
           </select>
 
           <select
@@ -205,7 +177,6 @@ export function AllTasksPage({
               <TaskCard
                 key={task.id}
                 task={task}
-                category={categoriesMap[task.categoryId]}
                 timeFormat={settings.timeFormat}
                 onToggleStatus={onToggleStatus}
                 onEdit={onEditTask}

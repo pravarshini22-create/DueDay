@@ -27,7 +27,6 @@ function getGreetingByHour() {
 
 export function DashboardPage({
   tasks,
-  categoriesMap,
   stats,
   settings,
   userName,
@@ -89,7 +88,7 @@ export function DashboardPage({
         <StatCard
           label="Total Tasks"
           value={stats.total}
-          footnote={`${stats.categories} active categories`}
+          footnote={`${stats.pending} pending · ${stats.completed} done`}
           icon={LayersIcon}
           variant="total"
           onClick={() => onNavigate('tasks', { status: 'all' })}
@@ -203,7 +202,6 @@ export function DashboardPage({
                 <TaskCard
                   key={task.id}
                   task={task}
-                  category={categoriesMap[task.categoryId]}
                   timeFormat={settings.timeFormat}
                   onToggleStatus={onToggleStatus}
                   onEdit={onEditTask}
@@ -240,22 +238,11 @@ export function DashboardPage({
             <div className="task-list">
               {upcomingDeadlines.map((task) => {
                 const badge = getDeadlineBadgeInfo(task, settings.timeFormat);
-                const category = categoriesMap[task.categoryId];
                 return (
                   <div key={task.id} className="deadline-item">
                     <div className="deadline-info">
                       <span className="deadline-title">{task.title}</span>
                       <div className="deadline-sub">
-                        {category && (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                            <span
-                              className="dot"
-                              style={{ backgroundColor: category.color }}
-                              aria-hidden="true"
-                            />
-                            {category.name}
-                          </span>
-                        )}
                         <span style={{ textTransform: 'capitalize' }}>
                           {task.priority} priority
                         </span>

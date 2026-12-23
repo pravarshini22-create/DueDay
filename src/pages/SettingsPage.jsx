@@ -18,7 +18,6 @@ export function SettingsPage({
   systemPrefersDark,
   settings,
   onSettingsChange,
-  categories,
   taskCount,
   onRequestClearData,
 }) {
@@ -203,45 +202,22 @@ export function SettingsPage({
             </p>
           </div>
 
-          <div className="form-row-2">
-            <div className="field">
-              <label htmlFor="settings-default-priority" className="field-label">
-                Default Priority
-              </label>
-              <select
-                id="settings-default-priority"
-                className="select"
-                value={settings.defaultPriority}
-                onChange={(e) =>
-                  onSettingsChange({ defaultPriority: e.target.value })
-                }
-              >
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-              </select>
-            </div>
-
-            <div className="field">
-              <label htmlFor="settings-default-category" className="field-label">
-                Default Category
-              </label>
-              <select
-                id="settings-default-category"
-                className="select"
-                value={settings.defaultCategoryId}
-                onChange={(e) =>
-                  onSettingsChange({ defaultCategoryId: e.target.value })
-                }
-              >
-                <option value="">Uncategorized</option>
-                {categories.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+          <div className="field">
+            <label htmlFor="settings-default-priority" className="field-label">
+              Default Priority
+            </label>
+            <select
+              id="settings-default-priority"
+              className="select"
+              value={settings.defaultPriority}
+              onChange={(e) =>
+                onSettingsChange({ defaultPriority: e.target.value })
+              }
+            >
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
           </div>
 
           <div className="form-row-2">
@@ -309,9 +285,7 @@ export function SettingsPage({
             <p className="card-subtitle">
               Your tasks are stored privately in Supabase and protected by Row Level Security.
               You currently have <strong>{taskCount}</strong>{' '}
-              {taskCount === 1 ? 'task' : 'tasks'} and{' '}
-              <strong>{categories.length}</strong>{' '}
-              {categories.length === 1 ? 'category' : 'categories'}.
+              {taskCount === 1 ? 'task' : 'tasks'}.
             </p>
           </div>
 

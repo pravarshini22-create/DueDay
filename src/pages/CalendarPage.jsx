@@ -16,7 +16,6 @@ import { EmptyState } from '../components/EmptyState';
 
 export function CalendarPage({
   tasks,
-  categoriesMap,
   settings,
   onOpenNewTask,
   onToggleStatus,
@@ -224,7 +223,6 @@ export function CalendarPage({
                 <TaskCard
                   key={task.id}
                   task={task}
-                  category={categoriesMap[task.categoryId]}
                   timeFormat={settings.timeFormat}
                   onToggleStatus={onToggleStatus}
                   onEdit={onEditTask}
