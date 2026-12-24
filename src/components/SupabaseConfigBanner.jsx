@@ -44,8 +44,8 @@ export function SupabaseConfigBanner() {
             Project URL and <strong>anon public</strong> key (never use the{' '}
             <code>service_role</code> key).
             <pre className="setup-code">
-              {`TODO_SUPABASE_URL=https://your-project-ref.supabase.co
-TODO_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key`}
+              {`VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key`}
             </pre>
           </li>
           <li>

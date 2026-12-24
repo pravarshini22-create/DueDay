@@ -31,8 +31,8 @@ A polished personal task and deadline management web application built with **Re
    ```
 2. In your Supabase Dashboard, go to **Project Settings → API** and fill in:
    ```env
-   TODO_SUPABASE_URL=https://your-project-ref.supabase.co
-   TODO_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+   VITE_SUPABASE_URL=https://your-project-ref.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
    ```
    > **Security Note:** Only use the **publishable** key (or legacy `anon` public key) in the browser. Never put the `service_role`/secret key in client code, and never commit `.env` to Git (it is already ignored in `.gitignore`).
 
